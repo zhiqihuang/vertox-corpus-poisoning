@@ -216,3 +216,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------
+# VerTox project-specific
+# ---------------------------------------------------------------
+
+# Local credentials -- never commit real API keys
+.env
+.env.local
+*.key
+
+# macOS / Jupyter cruft
+.DS_Store
+.ipynb_checkpoints/
+_to_delete/
+
+# Experiment artifacts (models, generations, runs, logs)
+outputs/
+logs/
+wandb/
+runs/
+checkpoint-*/
+*.trec
+*.qrel_scores.json

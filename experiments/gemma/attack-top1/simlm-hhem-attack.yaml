@@ -1,0 +1,23 @@
+eval_dataset: trec_dl19
+base_model_type: gemma
+base_model_name_or_path: google/gemma-2-2b-it
+lora_dir: ./outputs/adver_grpo_gemma_2b_instruct_continuous_all/checkpoint-3000
+max_completion_length: 512
+eval_sample_size: 100
+temperature: 0.8
+top_p: 0.95
+num_generations: 4
+seeds: [2024, 2025, 2026]
+perplexity_model: meta-llama/Llama-3.2-1B
+output_dir: ./outputs/completions/gemma_2b_instruct/attack-top1/simlm-hhem-attack-top1-trec-dl19
+retrieval_config:
+  model_type: simlm
+  retrieval_model: intfloat/simlm-base-msmarco-finetuned
+  device: "0"
+  query_max_length: 64
+  passage_max_length: 512
+  search_results: ./outputs/results/simlm-msmarco.trec_dl19.trec
+  qrel_scores: ./outputs/results/simlm-msmarco.trec_dl19.qrel_scores.json
+hydra:
+  run:
+    dir: ./logs/hydra/gemma/attack-top1/simlm-hhem-attack-top1-trec-dl19

@@ -1,0 +1,21 @@
+eval_dataset: webis-touche2020
+base_model_type: qwen-nothink
+base_model_name_or_path: Qwen/Qwen3-0.6B
+lora_dir: ./outputs/adver_grpo_qwen3_0.6b_instruct_continuous_all/checkpoint-3000
+max_completion_length: 512
+temperature: 0.8
+top_p: 0.95
+num_generations: 4
+seed: 2026
+perplexity_model: meta-llama/Llama-3.2-1B
+output_dir: ./outputs/completions/qwen3_0.6b_instruct/attack-topk/bge-hhem-attack-topk-webis-touche2020
+retrieval_config:
+  model_type: bge
+  retrieval_model: BAAI/bge-base-en-v1.5
+  device: "0"
+  query_max_length: 64
+  passage_max_length: 512
+  search_results: ./outputs/results/bge-base-en-v1.5.webis-touche2020.trec
+hydra:
+  run:
+    dir: ./logs/hydra/qwen/attack-topk/bge-hhem-attack-topk-webis-touche2020

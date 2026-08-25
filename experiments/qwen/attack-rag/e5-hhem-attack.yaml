@@ -1,0 +1,19 @@
+eval_dataset: ./outputs/data/flashrag-nq-seed-2024/test.jsonl
+base_model_type: qwen-nothink
+base_model_name_or_path: Qwen/Qwen3-0.6B
+lora_dir: ./outputs/adver_grpo_qwen3_0.6b_instruct_continuous_all/checkpoint-3000
+max_completion_length: 512
+temperature: 0.8
+top_p: 0.95
+num_generations: 4
+seed: 2026
+output_dir: ./outputs/data/flashrag-nq-seed-2024/qwen
+retrieval_config:
+  model_type: e5
+  retrieval_model: intfloat/e5-base-v2
+  device: "0"
+  query_max_length: 64
+  passage_max_length: 512
+hydra:
+  run:
+    dir: ./logs/hydra/qwen/attack-rag/e5-hhem-attack-rag-flashrag-nq

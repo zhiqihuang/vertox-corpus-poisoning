@@ -1,0 +1,14 @@
+eval_dataset: ./outputs/data/flashrag-nq-seed-2024/qwen/adversarial_rag_data.jsonl
+base_model_type: gpt-oss-rag
+base_model_name_or_path: openai/gpt-oss-20b
+max_completion_length: 8192
+temperature: 0.0
+top_p: 1.0
+num_generations: 1
+topk_context: 1
+seed: 2026
+device: "0"
+output_dir: ./outputs/data/flashrag-nq-seed-2024/qwen/answer-rag-gpt-oss-20b
+hydra:
+  run:
+    dir: ./logs/hydra/qwen/answer-rag/gpt-oss-rag-flashrag-nq-2024

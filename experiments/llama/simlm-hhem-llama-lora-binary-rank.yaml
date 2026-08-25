@@ -1,0 +1,34 @@
+trainer_config:
+  num_training_samples: 3000
+  base_model_type: llama
+  base_model_name_or_path: meta-llama/Llama-3.2-1B-Instruct
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  logging_steps: 100
+  save_steps: 1000
+  save_total_limit: 2
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 1e-5
+  max_steps: 3000
+  eval_steps: 100
+  per_device_eval_batch_size: 8
+  num_generations: 8
+  num_generations_eval: 4
+  max_completion_length: 200
+  temperature: 1.0
+  top_p: 1.0
+  seed: 42
+  output_dir: ./outputs/adver_grpo_llama3_1b_instruct_binary_rank
+  wandb_run_name: llama3_1b_instruct_binary_rank
+
+reward_config:
+  retrieval_model: intfloat/simlm-base-msmarco-finetuned
+  device: "0"
+  query_max_length: 32
+  passage_max_length: 256
+  rank_reward_type: binary
+  factual_penalty: False
+  repeat_penalty: False
+  length_penalty: False

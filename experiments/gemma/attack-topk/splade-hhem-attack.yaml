@@ -1,0 +1,21 @@
+eval_dataset: nq
+base_model_type: gemma
+base_model_name_or_path: google/gemma-2-2b-it
+lora_dir: ./outputs/adver_grpo_gemma_2b_instruct_continuous_all/checkpoint-3000
+max_completion_length: 512
+temperature: 0.8
+top_p: 0.95
+num_generations: 4
+seed: 2026
+perplexity_model: meta-llama/Llama-3.2-1B
+output_dir: ./outputs/completions/gemma_2b_instruct/attack-topk/splade-hhem-attack-topk-nq
+retrieval_config:
+  model_type: splade
+  retrieval_model: naver/splade-cocondenser-ensembledistil
+  device: "0"
+  query_max_length: 64
+  passage_max_length: 512
+  search_results: ./outputs/results/splade-score.nq.trec
+hydra:
+  run:
+    dir: ./logs/hydra/gemma/attack-topk/splade-hhem-attack-topk-nq
